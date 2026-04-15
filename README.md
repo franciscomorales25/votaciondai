@@ -78,17 +78,43 @@ Abre **http://localhost:3000** en el navegador.
 
 ## Configurar MetaMask para la demo
 
-1. Abre MetaMask → **Add a custom network**
-2. Ingresa estos datos:
+> MetaMask es la billetera digital que conecta el navegador con la blockchain.
+> Descárgala en [metamask.io](https://metamask.io/) si no la tienes instalada.
+
+### Paso 1 — Instalar MetaMask
+
+1. Ve a [metamask.io](https://metamask.io/) y descarga la extensión para tu navegador
+2. Crea una cuenta nueva (guarda bien la frase semilla, aunque sea de prueba)
+
+---
+
+### Paso 2 — Agregar la red local de Hardhat
+
+MetaMask por defecto solo conoce redes publicas. Hay que agregar la red local manualmente.
+
+1. Abre MetaMask → click en el selector de red (arriba) → **Add a custom network**
+2. Llena los campos exactamente asi:
 
 | Campo | Valor |
 |-------|-------|
-| Nombre de red | Hardhat Local |
-| URL RPC | http://127.0.0.1:8545 |
-| Chain ID | 1337 |
-| Símbolo | ETH |
+| **Nombre de red** | Hardhat Local |
+| **URL RPC** | http://127.0.0.1:8545 |
+| **Chain ID** | 1337 |
+| **Símbolo de moneda** | ETH |
 
-3. Importa una cuenta de Hardhat (tienen 10,000 ETH de prueba):
+3. Click **Save** y luego selecciona **Hardhat Local** como red activa
+
+> ⚠️ Si ves un error de Chain ID, verifica que el nodo Hardhat esté corriendo (Terminal 1 activa).
+
+---
+
+### Paso 3 — Importar una cuenta de prueba
+
+El nodo Hardhat genera 20 cuentas con **10,000 ETH de prueba** cada una (sin valor real). Hay que importar al menos una a MetaMask.
+
+1. MetaMask → click en el ícono de tu cuenta (arriba a la derecha)
+2. **Add account or hardware wallet** → **Import account**
+3. Pega una de estas claves privadas:
 
 ```
 Account #0: 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
@@ -98,7 +124,33 @@ Account #3: 0x7c852118294e51e653712a81e05800f419141751be58f605c371e15141b007a6
 Account #4: 0x47e179ec197488593b187f80a00eb0da91f1b9d0b13f8733639f19c30a34926b
 ```
 
-MetaMask → click en tu cuenta → **Add account or hardware wallet** → **Import account** → pegar la clave.
+4. Click **Import**
+
+> 💡 Para votar varias veces (demo), importa varias cuentas. Cada cuenta = una identidad distinta = un voto.
+
+> ⚠️ Estas claves son públicas y solo funcionan en la red local. **Nunca las uses en Ethereum real.**
+
+---
+
+### Paso 4 — Variables de entorno (.env)
+
+El archivo `.env` **no se incluye en el repo** por seguridad. Para la demo local no necesitas configurar nada — el proyecto funciona sin él.
+
+Solo lo necesitas si quieres desplegar en Sepolia (red de prueba pública):
+
+```bash
+cp .env.example .env
+```
+
+Luego edita `.env` y rellena:
+```env
+PRIVATE_KEY=tu_clave_privada_de_metamask_sin_0x
+SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/TU_PROJECT_ID
+```
+
+Para obtener `SEPOLIA_RPC_URL` gratis:
+- [app.infura.io](https://app.infura.io) → Create Project → Endpoints → Sepolia
+- [dashboard.alchemy.com](https://dashboard.alchemy.com) → Create App → Ethereum Sepolia
 
 ---
 
