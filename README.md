@@ -244,6 +244,14 @@ npm run test:coverage     # Con cobertura de código
 
 ---
 
+## Autor
+
+**Francisco Morales**
+- GitHub: [@franciscomorales25](https://github.com/franciscomorales25)
+
+---
+
 ## Licencia
 
-MIT
+Copyright (c) 2026 Francisco Morales — Todos los derechos reservados.
+Ver archivo [LICENSE](./LICENSE) para más detalles.

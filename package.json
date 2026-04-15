@@ -2,6 +2,7 @@
   "name": "voting-dao",
   "version": "1.0.0",
   "description": "DAO de Votaciones Estudiantiles con Solidity + Hardhat",
+  "author": "Francisco Morales",
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",

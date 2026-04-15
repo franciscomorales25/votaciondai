@@ -6,8 +6,9 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 
 /**
  * @title VotingDAO - Sistema de Votaciones Estudiantiles
- * @author DAO Estudiantil
+ * @author Francisco Morales
  * @notice Contrato para gestionar elecciones estudiantiles de forma transparente y segura
+ * @dev Copyright (c) 2026 Francisco Morales. Todos los derechos reservados.
  */
 contract VotingDAO is ReentrancyGuard, Ownable {
     // ─── Estructuras ────────────────────────────────────────────────────────────
